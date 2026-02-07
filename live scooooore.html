@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<title>Live Cricket Score</title>
+
+<style>
+body {
+  margin: 0;
+  background: transparent;
+  font-family: Arial, sans-serif;
+}
+
+.score-box {
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 15px 22px;
+  border-radius: 14px;
+  width: fit-content;
+}
+
+.match {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.score {
+  font-size: 26px;
+  color: #00ffcc;
+  margin-top: 4px;
+}
+
+.status {
+  font-size: 16px;
+  margin-top: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="score-box">
+  <div class="match" id="match">Loading match...</div>
+  <div class="score" id="score">Loading score...</div>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+const url = https://cricbuzz-cricket.p.rapidapi.com/matches/v1/live';
+
+const options = {
+  method: "GET",
+  headers: {
+    "X-RapidAPI-Key": “a196f5c946msh9bb9500372e5075p19325fjsn8628f61594b”;
+    "X-RapidAPI-Host": 'cricbuzz-cricket.p.rapidapi.com'
+  }
+};
+
+async function loadScore() {
+  try {
+    const response = await fetch(url, options);
+    const data = await response.json();
+
+    /* TEMPORARY: show full data in console */
+    console.log(data);
+
+    /* We will map fields in next step */
+
+  } catch (error) {
+    console.error("Error loading score:", error);
+  }
+}
+
+loadScore();
+setInterval(loadScore, 8000); // every 8 seconds
+</script>
+
+</body>
+</html>
